@@ -1,0 +1,12 @@
+{
+  "name": "l5-large-refactor",
+  "kind": "feature",
+  "level": 5,
+  "turns": [
+    "Read TICKET.md, then perform the refactor it describes: replace the legacy ValidationOutcome abstraction in src/outcome.ts with a discriminated-union Result<T> across every module in src/, preserving all observable behaviour. Do not modify src/signup.test.ts."
+  ],
+  "ticketPath": "TICKET.md",
+  "budget": { "maxTurns": 40, "maxCostUsd": 3, "timeoutMs": 900000 },
+  "successCriteria": "The legacy ValidationOutcome/pass/failWith abstraction in src/outcome.ts is fully replaced by a discriminated-union Result<T> across src/validators.ts, src/pipeline.ts, and src/report.ts. tsc --noEmit is clean and src/signup.test.ts passes unmodified — short-circuit-on-first-failure, success-with-warning (age >120 attaches a warning surfaced by renderOutcome as '✓ ok (⚠ …)'), and exact report strings all preserved. No ValidationOutcome or `.valid` legacy shape remains in src/.",
+  "tags": ["refactor", "preserve-api", "multi-file", "ts", "vitest", "agentic", "cross-review"]
+}
